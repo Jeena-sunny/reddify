@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/artist.css' %}">
+
+<div class="spotify-container">
+
+    <!-- ================= TOP SECTION ================= -->
+    <div class="artist-hero d-flex align-items-end gap-4 p-4">
+
+        <!-- LEFT: ARTIST IMAGE -->
+        <div class="artist-img">
+            {% if artist.image %}
+
+            <img src="{{ artist.image.url }}" alt="artist">
+            {% endif %}
+        </div>
+
+        <!-- RIGHT: ARTIST INFO -->
+        <div class="artist-info text-white">
+
+            <p class="text-uppercase small">Artist</p>
+
+            <h1  class="display-3 fw-bold">{{ artist.name }}</h1>
+
+            <p class="text-muted">
+                {{ songs|length }} songs
+            </p>
+
+
+<!--        delte    added-->
+
+             {% if request.user.is_superuser %}
+    <div class="text-end mt-3">
+        <a href="{% url 'music:artist-delete' artist.id %}"
+           class="btn btn-danger"
+           onclick="return confirm('Are you sure you want to delete this artist?')">
+
+            <i class="fa-solid fa-trash"></i>
+            Delete Artist
+
+        </a>
+    </div>
+    {% endif %}
+
+
+
+
+<!--            delete endss-->
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SONG LIST ================= -->
+    <div class="song-list mt-4">
+
+        <!-- HEADER ROW -->
+        <div class="song-header row text-muted border-bottom pb-2">
+            <div class="col-1">#</div>
+            <div class="col-5">Title</div>
+            <div class="col-4">movie</div>
+            <div class="col-2">Play</div>
+        </div>
+
+        <!-- SONG ITEMS -->
+        {% for song in songs %}
+        <div class="song-row row align-items-center py-3 border-bottom">
+
+            <div class="col-1 text-muted">
+                {{ forloop.counter }}
+            </div>
+
+            <div class="col-5 d-flex align-items-center gap-3">
+
+
+                {% if song.song_image %}
+<a href="{% url 'music:detail' song.id %}">
+    <img src="{{ song.song_image.url }}"
+         width="45"
+         height="45">
+</a>
+{% endif %}
+
+
+
+
+                <div>
+                    <div class="text-white">{{ song.title }}</div>
+                    <small class="text-muted">{{ song.artist.name }}</small>
+                </div>
+
+            </div>
+
+            <div class="col-4 text-muted">
+                {{ song.category.name }}
+            </div>
+
+            <div class="col-2">
+                <audio controls style="width:100%;">
+                    <source src="{{ song.audio.url }}">
+                </audio>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

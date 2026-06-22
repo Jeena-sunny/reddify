@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="{% static 'css/loginstyle.css' %}">
+
+
+</head>
+<body>
+
+<div class="overlay">
+
+    <div class="login-box">
+
+        <div class="logo">
+            Spotify
+        </div>
+
+        <h2 class="title">
+            Login to Continue
+        </h2>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form|crispy }}
+
+            <input type="submit" value="submit">
+
+
+
+        </form>
+
+
+        {% if messages %}
+        <ul type="none" class="messages">
+
+            {% for message in messages %}
+
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                {{ message }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+        {% endif %}
+
+        <div class="signup">
+
+            Don't have an account?
+
+            <a href="{% url 'music:register' %}">Sign Up</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

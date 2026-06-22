@@ -1,0 +1,22 @@
+.spotify-container {
+    background: #121212;
+    min-height: 100vh;
+    color: white;
+}
+
+.artist-hero {
+    background: linear-gradient(180deg, #1db954, #121212);
+    padding: 40px;
+}
+
+.artist-img img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.song-row:hover {
+    background: #1e1e1e;
+}

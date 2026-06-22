@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">
+                        🎵 Create Playlist
+                    </h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter Playlist Name"
+                                   required>
+
+                        </div>
+
+                        <button class="btn btn-success w-100">
+                            Create Playlist
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <h3 class="mb-4">My Playlists</h3>
+
+    <div class="row">
+
+        {% for p in playlists %}
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5>{{ p.name }}</h5>
+
+                    <a href="{% url 'playlist:detail' p.id %}"
+                       class="btn btn-primary btn-sm">
+                        Open
+                    </a>
+<a href="{% url 'playlist:delete' p.id %}"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('Delete this playlist?')">
+    Delete
+</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h5>No playlists created yet.</h5>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/landing.css' %}">
+
+<div class="container-fluid mt-2">
+    <div class="row g-3">
+
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <div class="col-lg-3">
+            <div class="sidebar">
+
+                <div class="top">
+                    <div class="library">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Your Library</span>
+                    </div>
+
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                   <a href="{% url 'playlist:create' %}" class="btn btn-dark rounded-pill p-2">
+    Playlists
+</a>
+                    <button>Podcasts</button>
+                    <button>Albums</button>
+                    <button>Artists</button>
+                </div>
+
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Recents</span>
+                </div>
+
+                <!-- SIDEBAR SONGS -->
+                <div class="sidebar-songs">
+
+                    <!-- SONG 1 -->
+                    <div class="playlist">
+                        <img src="{% static 'IMAGES/BELIVER.png' %}" class="song-img">
+                        <div class="details"><h5>Believer</h5></div>
+                        <div class="play-btn" onclick="toggleMusic('song1', this)">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <audio id="song1">
+                        <source src="{% static 'AUDIO/DRAGON.mp3' %}" type="audio/mpeg">
+                    </audio>
+
+                    <!-- SONG 2 -->
+                    <div class="playlist">
+                        <img src="{% static 'IMAGES/MINN.jpg' %}" class="song-img">
+                        <div class="details"><h5>Minnal</h5></div>
+                        <div class="play-btn" onclick="toggleMusic('song2', this)">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <audio id="song2">
+                        <source src="{% static 'AUDIO/minnal.mp3' %}" type="audio/mpeg">
+                    </audio>
+
+                    <!-- SONG 3 -->
+                    <div class="playlist">
+                        <img src="{% static 'IMAGES/shape.jpg' %}" class="song-img">
+                        <div class="details"><h5>Shape</h5></div>
+                        <div class="play-btn" onclick="toggleMusic('song3', this)">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <audio id="song3">
+                        <source src="{% static 'AUDIO/shape.mp3' %}" type="audio/mpeg">
+                    </audio>
+
+                    <!-- SONG 4 -->
+                    <div class="playlist">
+                        <img src="{% static 'IMAGES/chira.jpg' %}" class="song-img">
+                        <div class="details"><h5>Song 4</h5></div>
+                        <div class="play-btn" onclick="toggleMusic('song4', this)">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <audio id="song4">
+                        <source src="{% static 'AUDIO/chira.mp3' %}" type="audio/mpeg">
+                    </audio>
+
+                    <!-- SONG 5 -->
+                    <div class="playlist">
+                        <img src="{% static 'IMAGES/therame.jpg' %}" class="song-img">
+                        <div class="details"><h5>Song 5</h5></div>
+                        <div class="play-btn" onclick="toggleMusic('song5', this)">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <audio id="song5">
+                        <source src="{% static 'AUDIO/therame.mp3' %}" type="audio/mpeg">
+                    </audio>
+
+                </div> <!-- ✅ CLOSED sidebar-songs -->
+
+            </div> <!-- ✅ CLOSED sidebar -->
+        </div> <!-- ✅ CLOSED col-lg-3 -->
+
+        <!-- ================= RIGHT CONTENT ================= -->
+        <div class="col-lg-9">
+            <div class="right-box">
+
+                <!-- ================= TRENDING SONGS ================= -->
+                <section class="mb-5">
+                    <h3 class="mb-3">Trending Songs</h3>
+
+                    <div id="songCarousel" class="carousel slide" data-bs-ride="false">
+                        <div class="carousel-inner">
+
+                            {% for group in songs_grouped %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <div class="row g-3">
+
+                                    {% for i in group %}
+                                    <div class="col-md-3">
+                                        <a href="{% url 'music:detail' i.id %}" class="text-decoration-none text-white">
+                                            <div class="song-card">
+                                                {% if i.song_image %}
+                                                <img src="{{ i.song_image.url }}" class="card-img">
+                                                {% endif %}
+                                                <h5>{{ i.title }}</h5>
+                                                <p>{{ i.artist.name }}</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#songCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#songCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+                </section>
+
+                <!-- ================= ARTISTS ================= -->
+                <section class="mb-5">
+                    <h3 class="mb-3">Popular Artists</h3>
+
+                    <div id="artistCarousel" class="carousel slide" data-bs-interval="false">
+                        <div class="carousel-inner">
+
+                            {% for group in artists_grouped %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <div class="row g-3">
+
+                                    {% for artist in group %}
+                                    <div class="col-md-3">
+
+                                        <a href="{% url 'music:artist_detail' artist.id %}"
+                                           class="text-decoration-none text-white">
+
+                                            <div class="song-card text-center">
+
+                                                {% if artist.image %}
+                                                <img src="{{ artist.image.url }}" class="card-img">
+                                                {% endif %}
+
+                                                <h5>{{ artist.name }}</h5>
+
+                                            </div>
+
+                                        </a>
+
+                                    </div>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#artistCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#artistCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+                </section>
+
+                <!-- ================= CATEGORIES ================= -->
+                <section class="mb-5">
+                    <h3 class="mb-3">Popular Films</h3>
+
+                    <div id="categoryCarousel" class="carousel slide" data-bs-interval="false">
+                        <div class="carousel-inner">
+
+                            {% for group in categories_grouped %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <div class="row g-3">
+
+                                    {% for category in group %}
+                                    <div class="col-md-3">
+
+                                        <a href="{% url 'music:category_detail' category.id %}"
+                                           class="text-decoration-none text-white">
+
+                                            <div class="song-card">
+
+                                                {% if category.image %}
+                                                <img src="{{ category.image.url }}" class="card-img">
+                                                {% endif %}
+
+                                                <h5 class="mt-2">{{ category.name }}</h5>
+
+                                            </div>
+
+                                        </a>
+
+                                    </div>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#categoryCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#categoryCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+{% endblock %}

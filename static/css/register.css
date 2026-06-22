@@ -1,0 +1,97 @@
+body{
+
+    margin:0;
+
+     background-image:url("/static/IMAGES/bg3.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.overlay{
+
+    width:100%;
+    min-height:100vh;
+
+    background:rgba(0,0,0,0.7);
+
+    padding:40px 0;
+}
+
+.register-form{
+
+    width:50%;
+
+        background: #051023;
+
+    border-radius:20px;
+
+    box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+
+    color:white;
+}
+
+.register-title{
+
+    color:#1DB954;
+
+    font-weight:bold;
+}
+
+label{
+
+    color:white;
+
+    margin-bottom:8px;
+}
+
+.form-control{
+
+    background:#2a2a2a !important;
+
+    border:none !important;
+
+    color:white !important;
+
+    padding:12px;
+}
+
+.form-control:focus{
+
+    background:#2a2a2a !important;
+
+    color:white !important;
+
+    border:1px solid #1DB954 !important;
+
+    box-shadow:none !important;
+}
+
+.btn-register{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#1DB954;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    margin-top:15px;
+}
+
+.btn-register:hover{
+
+    background:#169c46;
+}

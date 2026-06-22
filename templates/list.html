@@ -1,0 +1,27 @@
+<h2>My Playlists</h2>
+
+<a href="{% url 'playlist:create' %}">
+    Create Playlist
+</a>
+
+<hr>
+
+{% for i in playlists %}
+
+<div>
+
+    <h3>
+        <a href="{% url 'playlist:detail' i.id %}">
+            {{ i.name }}
+        </a>
+    </h3>
+
+    <a href="{% url 'playlist:delete' i.id %}">
+        Delete Playlist
+    </a>
+
+</div>
+
+<hr>
+
+{% endfor %}

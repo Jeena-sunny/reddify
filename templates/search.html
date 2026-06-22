@@ -1,0 +1,27 @@
+{% for i in songs %}
+
+<div class="card">
+    <img src="{{ i.song_image.url }}" width="200">
+
+    <h3>{{ i.title }}</h3>
+
+    <p>Artist : {{ i.artist.name }}</p>
+
+    <p>Lyricist : {{ i.lyricist }}</p>
+
+    <p>Music : {{ i.music }}</p>
+
+    <p>Composer : {{ i.composer }}</p>
+
+    <p>Category : {{ i.category.name }}</p>
+
+    <audio controls>
+        <source src="{{ i.audio.url }}">
+    </audio>
+</div>
+
+{% empty %}
+
+<h3>No songs found</h3>
+
+{% endfor %}

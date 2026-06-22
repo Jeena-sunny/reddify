@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Landing Page</title>
+ <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            Spotify
+        </div>
+
+        <div class="nav-links">
+            <a href="">Home</a>
+            <a href="">Premium</a>
+            <a href="{% url 'music:register' %}">Sighin</a>
+            <a href=" {% url 'music:login' %}">Login</a>
+        </div>
+
+    </div>
+
+
+
+    <div class="hero">
+
+        <div class="overlay">
+
+            <h1>Music For Everyone</h1>
+
+            <p>Millions of songs. No credit card needed.</p>
+
+            <button>Get Spotify Free</button>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="{% static 'IMAGES/BELIVER.png' %}">
+            <h2>Trending Songs</h2>
+            <p>Listen to the latest trending music.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'IMAGES/song2.jpg' %}">
+            <h2>Top Artists</h2>
+            <p>Discover your favorite artists.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'IMAGES/song3.jpg' %}">
+            <h2>Playlists</h2>
+            <p>Create and enjoy unlimited playlists.</p>
+        </div>
+
+    </div>
+
+
+
+    <div class="footer">
+        <p>© 2026 Spotify Clone</p>
+    </div>
+
+</body>
+</html>
